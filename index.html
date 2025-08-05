@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPT Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #328E6E 0%, #67AE6E 25%, #90C67C 50%, #E1EEBC 100%),
+                        url('back.jpg') center/cover;
+            background-blend-mode: overlay;
+            color: #2c5530;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Glass Header */
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 0;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #328E6E, #2c5530, #67AE6E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(232, 238, 188, 0.4));
+            }
+            to {
+                filter: drop-shadow(0 0 30px rgba(232, 238, 188, 0.8));
+            }
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: calc(100vh - 120px);
+            padding: 40px 20px 120px;
+        }
+
+        .hero-container {
+            width: 50%;
+            max-width: 600px;
+            min-width: 400px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Description Section */
+        .description {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(50, 142, 110, 0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 32px rgba(50, 142, 110, 0.2);
+            }
+            50% {
+                box-shadow: 0 12px 48px rgba(50, 142, 110, 0.4);
+            }
+        }
+
+        .description-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+            color: #2c5530;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .description-subtitle {
+            font-size: 1rem;
+            text-align: center;
+            color: #4a7c59;
+            font-style: italic;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(25px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 50px rgba(50, 142, 110, 0.3);
+            width: 100%;
+            animation: cardFloat 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .input-group:nth-child(even) {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c5530;
+            font-size: 1.1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(50, 142, 110, 0.4);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #2c5530;
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #328E6E;
+            box-shadow: 0 0 25px rgba(50, 142, 110, 0.4);
+            transform: translateY(-3px) scale(1.02);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(44, 85, 48, 0.6);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #328E6E, #67AE6E);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .calculate-btn:hover::before {
+            left: 100%;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(50, 142, 110, 0.5);
+            background: linear-gradient(45deg, #67AE6E, #90C67C);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(50, 142, 110, 0.2), rgba(225, 238, 188, 0.3));
+            border-radius: 15px;
+            border: 2px solid rgba(50, 142, 110, 0.4);
+            display: none;
+            animation: resultAppear 0.8s ease-out;
+            backdrop-filter: blur(15px);
+        }
+
+        @keyframes resultAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateY(90deg);
+            }
+            50% {
+                transform: scale(1.1) rotateY(45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2c5530;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #328E6E;
+            text-shadow: 0 0 15px rgba(50, 142, 110, 0.4);
+            animation: valueGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes valueGlow {
+            from {
+                text-shadow: 0 0 15px rgba(50, 142, 110, 0.4);
+            }
+            to {
+                text-shadow: 0 0 25px rgba(50, 142, 110, 0.8);
+            }
+        }
+
+        .error {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Footer */
+        .credits {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: auto;
+            width: 100%;
+            color: #2c5530;
+            font-size: 1rem;
+            line-height: 1.5;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Floating Elements */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(50, 142, 110, 0.6);
+            border-radius: 50%;
+            animation: floatParticle 8s infinite ease-in-out;
+        }
+
+        .particle:nth-child(even) {
+            background: rgba(225, 238, 188, 0.8);
+            animation-duration: 10s;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { 
+                transform: translateY(100vh) rotate(0deg); 
+                opacity: 0; 
+            }
+            10%, 90% { 
+                opacity: 1; 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(180deg); 
+                opacity: 0.8; 
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container {
+                width: 90%;
+                min-width: 300px;
+            }
+            
+            .header-title {
+                font-size: 2.2rem;
+            }
+            
+            .description-text {
+                font-size: 1.1rem;
+            }
+            
+            .glass-card {
+                padding: 25px;
+            }
+        }
+
+        /* Page Layout */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="floating-particles" id="particles"></div>
+        
+        <!-- Glass Header -->
+        <header class="glass-header">
+            <h1 class="header-title">JPT Calculator</h1>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <div class="main-container">
+                <div class="hero-container">
+                    <!-- Description Section -->
+                    <div class="description">
+                        <p class="description-text">
+                            Calculate JPT using our advanced Machine Learning model. 
+                            Simply input the CPI and Temperature in Celsius, then click "Calculate" to get your precise JPT prediction.
+                        </p>
+                        <p class="description-subtitle">
+                            Powered by Polynomial Regression with Standard Scaling
+                        </p>
+                    </div>
+
+                    <!-- Input Card -->
+                    <div class="glass-card">
+                        <div class="card-content">
+                            <div class="input-group">
+                                <label for="cpi">CPI</label>
+                                <input type="number" id="cpi" step="0.01" placeholder="Enter CPI value (e.g., 0.65)">
+                                <div class="error" id="cpi-error">Please enter a valid CPI value</div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="temp">Temperature (°C)</label>
+                                <input type="number" id="temp" step="0.1" placeholder="Enter temperature in Celsius (e.g., 25.5)">
+                                <div class="error" id="temp-error">Please enter a valid temperature value</div>
+                            </div>
+                            
+                            <button class="calculate-btn" onclick="calculateJPT()">
+                                <span>Calculate JPT</span>
+                            </button>
+                            
+                            <div class="result" id="result">
+                                <div class="result-label">Predicted JPT Value:</div>
+                                <div class="result-value" id="result-value">0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="credits">
+            <strong>Created By Lt Col Hemant Saini & Shaurya Saini</strong><br>
+            <strong>40 (I) R & O Flight</strong>
+        </footer>
+    </div>
+
+    <script>
+        // Model parameters from the trained model
+        const MODEL_DATA = {
+            "degree": 3,
+            "means": [0.6280016116035455, 18.847703464947624],
+            "stds": [0.11731258819725233, 20.55969896567374],
+            "coefficients": [30.368731256357975, 43.14263890552164],
+            "intercept": 356.1678082191781
+        };
+
+        // Create floating particles effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Standard scaling
+        function standardScale(values, means, stds) {
+            return values.map((val, idx) => (val - means[idx]) / stds[idx]);
+        }
+
+        // Linear regression prediction
+        function predict(scaledFeatures, coefficients, intercept) {
+            let prediction = intercept;
+            for (let i = 0; i < scaledFeatures.length; i++) {
+                prediction += scaledFeatures[i] * coefficients[i];
+            }
+            return prediction;
+        }
+
+        function calculateJPT() {
+            // Clear previous errors
+            document.getElementById('cpi-error').style.display = 'none';
+            document.getElementById('temp-error').style.display = 'none';
+            
+            // Get input values
+            const cpiInput = document.getElementById('cpi');
+            const tempInput = document.getElementById('temp');
+            
+            const cpi = parseFloat(cpiInput.value);
+            const temp = parseFloat(tempInput.value);
+            
+            // Validate inputs
+            let hasError = false;
+            
+            if (isNaN(cpi) || cpi < 0) {
+                document.getElementById('cpi-error').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (isNaN(temp)) {
+                document.getElementById('temp-error').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            try {
+                // Apply standard scaling to original features (CPI, Temp)
+                const originalFeatures = [cpi, temp];
+                const scaledOriginal = standardScale(originalFeatures, MODEL_DATA.means, MODEL_DATA.stds);
+                
+                // Make prediction using scaled original features
+                const jptPrediction = predict(scaledOriginal, MODEL_DATA.coefficients, MODEL_DATA.intercept);
+                
+                // Display result with animation
+                const resultDiv = document.getElementById('result');
+                const resultValue = document.getElementById('result-value');
+                
+                resultValue.textContent = jptPrediction.toFixed(2);
+                resultDiv.style.display = 'block';
+                
+                // Scroll to result smoothly
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+            } catch (error) {
+                console.error('Prediction error:', error);
+                alert('An error occurred during calculation. Please check your inputs.');
+            }
+        }
+
+        // Allow Enter key to trigger calculation
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateJPT();
+            }
+        });
+
+        // Initialize particles when page loads
+        window.onload = function() {
+            createParticles();
+        };
+
+        // Add input animation on focus
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
